@@ -3,6 +3,36 @@ import XCTest
 
 final class StudioTests: XCTestCase {
     @MainActor
+    func testOverlayTransparencyPreservesDefaultAndRestoresBothEndpoints() throws {
+        let suite = UUID().uuidString
+        let preferences = try XCTUnwrap(UserDefaults(suiteName: suite))
+        defer { preferences.removePersistentDomain(forName: suite) }
+        let studio = Studio(preferences: preferences, hasStoredKey: { false })
+        XCTAssertEqual(studio.overlayTransparency, 12)
+        XCTAssertEqual(studio.overlayBackgroundOpacity, 0.88)
+
+        for (percent, opacity) in [(0.0, 1.0), (37.0, 0.63), (100.0, 0.0), (12.0, 0.88)] {
+            studio.overlayTransparency = percent
+            XCTAssertEqual(studio.overlayBackgroundOpacity, opacity)
+            let reopened = Studio(preferences: preferences, hasStoredKey: { false })
+            XCTAssertEqual(reopened.overlayTransparency, percent)
+            XCTAssertEqual(reopened.overlayBackgroundOpacity, opacity)
+        }
+    }
+
+    @MainActor
+    func testInvalidOverlayTransparencyFallsBackToOriginalBackground() throws {
+        let suite = UUID().uuidString
+        let preferences = try XCTUnwrap(UserDefaults(suiteName: suite))
+        defer { preferences.removePersistentDomain(forName: suite) }
+        for invalid in [-1, 101, Double.nan, Double.infinity] {
+            preferences.set(invalid, forKey: "overlayTransparency")
+            let studio = Studio(preferences: preferences, hasStoredKey: { false })
+            XCTAssertEqual(studio.overlayBackgroundOpacity, 0.88)
+        }
+    }
+
+    @MainActor
     func testFreshInstallWithoutKeyUsesLocalWhenAvailable() throws {
         let suite = UUID().uuidString
         let preferences = try XCTUnwrap(UserDefaults(suiteName: suite))

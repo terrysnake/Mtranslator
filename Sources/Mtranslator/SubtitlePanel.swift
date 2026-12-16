@@ -53,7 +53,10 @@ final class SubtitlePanel: NSObject, NSWindowDelegate {
         panel.saveFrame(usingName: Self.frameName)
     }
 
-    func hide() { panel?.orderOut(nil) }
+    func hide() {
+        studio?.adjustingOverlayTransparency = false
+        panel?.orderOut(nil)
+    }
 
     func windowWillClose(_ notification: Notification) {
         studio?.showOverlay = false
@@ -65,18 +68,20 @@ final class SubtitlePanel: NSObject, NSWindowDelegate {
 @MainActor
 private final class SubtitleSurface: NSView {
     private let controls: NSHostingView<SubtitleControls>
+    private let studio: Studio
     private var drag: SubtitleGeometry.Drag?
 
     init(size: NSSize, studio: Studio, reset: @escaping () -> Void) {
+        self.studio = studio
         controls = NSHostingView(rootView: SubtitleControls(studio: studio, reset: reset))
         super.init(frame: NSRect(origin: .zero, size: size))
-        let captions = NSHostingView(rootView: FloatingCaptions(studio: studio))
+        let buttonSize = controls.fittingSize
+        let captions = NSHostingView(rootView: FloatingCaptions(studio: studio, controlsWidth: buttonSize.width))
         captions.sizingOptions = []
         captions.frame = bounds
         captions.autoresizingMask = [.width, .height]
         addSubview(captions)
 
-        let buttonSize = controls.fittingSize
         controls.frame = NSRect(x: bounds.width - buttonSize.width - SubtitleGeometry.cornerWidth,
                                 y: bounds.height - buttonSize.height - SubtitleGeometry.edgeWidth,
                                 width: buttonSize.width, height: buttonSize.height)
@@ -92,8 +97,18 @@ private final class SubtitleSurface: NSView {
     override func hitTest(_ point: NSPoint) -> NSView? {
         let local = convert(point, from: superview)
         guard bounds.contains(local) else { return nil }
-        if controls.frame.contains(local) { return super.hitTest(point) }
+        if isControl(at: local) { return super.hitTest(point) }
         return self
+    }
+
+    private func isControl(at point: NSPoint) -> Bool {
+        var frame = controls.frame
+        if studio.adjustingOverlayTransparency {
+            let width = SubtitleGeometry.transparencyWidth(before: frame.minX)
+            frame.origin.x -= width
+            frame.size.width += width
+        }
+        return frame.contains(point)
     }
 
     override func acceptsFirstMouse(for event: NSEvent?) -> Bool { true }
@@ -106,6 +121,7 @@ private final class SubtitleSurface: NSView {
 
     override func mouseDown(with event: NSEvent) {
         guard let window, let screen = window.screen ?? NSScreen.main else { return }
+        if studio.adjustingOverlayTransparency { studio.adjustingOverlayTransparency = false }
         let local = convert(event.locationInWindow, from: nil)
         let edges = SubtitleGeometry.edges(at: local, in: bounds.size)
         drag = SubtitleGeometry.Drag(edges: edges, initialFrame: window.frame,
@@ -140,7 +156,7 @@ private final class SubtitleSurface: NSView {
     override func mouseExited(with event: NSEvent) { if drag == nil { NSCursor.arrow.set() } }
 
     private func updateCursor(at point: NSPoint) {
-        if drag == nil && (controls.frame.contains(point) || !bounds.contains(point)) {
+        if drag == nil && (isControl(at: point) || !bounds.contains(point)) {
             NSCursor.arrow.set()
             return
         }

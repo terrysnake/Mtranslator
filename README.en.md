@@ -81,9 +81,11 @@ Mtranslator handles 13 languages so far. For binary, please consult the first gr
 
 Select 双语 (Bilingual), press **⇧ ⌘ L** to show the floating captions, then **⌘ M** to minimize the main window. Switch back to your player and enter full screen. The red window button quits the app.
 
-![Floating captions show English above Chinese. The top-right controls reset the layout, stop translation and hide the overlay.](Docs/FloatingCaptions.png)
+![Floating captions show English above Chinese. The top-right controls adjust background transparency, reset the layout, stop translation and hide the overlay.](Docs/FloatingCaptions.png)
 
 Drag the text or background to move the panel. Drag an edge or corner to resize it. Click ↺ to reset it to the bottom of the current screen. The app remembers the position and size. You can also choose 原文 (Original) or 译文 (Translation) and change the text size in the main window.
+
+Click the half-filled circle at the top right of the panel, drag the slider, then click ✓ to hide it. You can also use 设置 → 悬浮字幕背景透明度 (Settings → Floating caption background transparency). The slider goes from 0% (opaque) to 100% (transparent). Text and controls stay visible. Changes apply immediately and are saved automatically. Click 恢复默认 (Restore Default) to return to 12%. Widen the panel if the reset button is hidden.
 
 **Click ■ to stop. Clicking × only hides the panel. Capture continues, and so do API charges when using OpenAI.**
 

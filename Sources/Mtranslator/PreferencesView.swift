@@ -70,7 +70,13 @@ struct PreferencesView: View {
                     Label("字幕字号", systemImage: "textformat.size")
                     Spacer()
                     Slider(value: $studio.fontSize, in: 15...32, step: 1).frame(width: 150)
-                    Text("\(Int(studio.fontSize))").monospacedDigit().frame(width: 24)
+                    Text("\(Int(studio.fontSize))").monospacedDigit().frame(width: 44, alignment: .trailing)
+                }
+                Divider()
+                HStack {
+                    Label("悬浮字幕背景透明度", systemImage: "circle.lefthalf.filled")
+                    Spacer()
+                    OverlayTransparencySlider(value: $studio.overlayTransparency).frame(width: 202)
                 }
             }.padding(18).modifier(Surface())
 

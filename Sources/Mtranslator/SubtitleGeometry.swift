@@ -6,6 +6,11 @@ enum SubtitleGeometry {
     static let edgeWidth: CGFloat = 10
     static let cornerWidth: CGFloat = 22
 
+    /// Keep the slider and its AppKit hit target clear of the top-left resize corner.
+    static func transparencyWidth(before buttonsX: CGFloat) -> CGFloat {
+        min(320, max(0, buttonsX - cornerWidth))
+    }
+
     struct Edges: OptionSet {
         let rawValue: Int
         static let left = Self(rawValue: 1)

@@ -8,6 +8,15 @@ final class SubtitleGeometryTests: XCTestCase {
     private let screen = CGRect(x: 0, y: 32, width: 1400, height: 900)
     private let box = CGRect(x: 180, y: 160, width: 740, height: 185)
 
+    func testTransparencyControlsReserveTheResizeCornerAndLeaveRoomToDrag() {
+        let buttonsX = Layout.minimumSize.width - Layout.cornerWidth - 116
+        let compact = Layout.transparencyWidth(before: buttonsX)
+        XCTAssertGreaterThan(compact, 0)
+        XCTAssertEqual(buttonsX - compact, Layout.cornerWidth)
+        XCTAssertLessThan(Layout.transparencyWidth(before: 680), 680 - Layout.cornerWidth)
+        XCTAssertEqual(Layout.transparencyWidth(before: 0), 0)
+    }
+
     func testHitTargetsIncludeWholeGripAndAllEightDirections() {
         let size = box.size
         let samples: [(CGFloat, CGFloat, Edges)] = [

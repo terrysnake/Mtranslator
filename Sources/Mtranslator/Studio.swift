@@ -31,6 +31,12 @@ final class Studio: ObservableObject {
     @Published var fontSize = UserDefaults.standard.object(forKey: "fontSize") as? Double ?? 19 {
         didSet { UserDefaults.standard.set(fontSize, forKey: "fontSize") }
     }
+    static let defaultOverlayTransparency = 12.0
+    @Published var overlayTransparency: Double {
+        didSet { preferences.set(overlayTransparency, forKey: "overlayTransparency") }
+    }
+    var overlayBackgroundOpacity: Double { (100 - overlayTransparency) / 100 }
+
     @Published var silenceLimit = UserDefaults.standard.object(forKey: "silence") as? Int ?? 120 {
         didSet { UserDefaults.standard.set(silenceLimit, forKey: "silence") }
     }
@@ -43,6 +49,7 @@ final class Studio: ObservableObject {
     }
     @Published var showSettings = false
     @Published var showOverlay = false
+    @Published var adjustingOverlayTransparency = false
     @Published var hasKey: Bool
     @Published var notice: String?
     @Published var warning: String?
@@ -86,6 +93,11 @@ final class Studio: ObservableObject {
          }, readKey: @escaping @Sendable () async throws -> String) {
         self.engine = engine
         self.preferences = preferences
+        if let saved = preferences.object(forKey: "overlayTransparency") as? Double, (0...100).contains(saved) {
+            self.overlayTransparency = saved.rounded()
+        } else {
+            self.overlayTransparency = Self.defaultOverlayTransparency
+        }
         let target = preferences.string(forKey: "target").flatMap(Language.init) ?? .zh
         self.target = target
         let spoken = preferences.string(forKey: "spokenLanguage").flatMap(Language.init) ?? .en
