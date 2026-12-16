@@ -1,0 +1,26 @@
+.build/
+.swiftpm/
+DerivedData/
+dist/
+*.xcresult/
+*.dSYM/
+*.xcuserstate
+xcuserdata/
+.DS_Store
+
+# Local credentials and signing material
+.env*
+*.p8
+*.p12
+*.pem
+*.key
+*.cer
+*.mobileprovision
+*.provisionprofile
+
+# Captures and subtitle exports used for local checks
+*.caf
+*.wav
+*.m4a
+*.srt
+*.log

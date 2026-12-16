@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleName</key><string>Mtranslator</string>
+    <key>CFBundleDisplayName</key><string>Mtranslator</string>
+    <key>CFBundleDevelopmentRegion</key><string>zh-Hans</string>
+    <key>CFBundleExecutable</key><string>Mtranslator</string>
+    <key>CFBundleIdentifier</key><string>app.mtranslator.mac</string>
+    <key>CFBundleIconFile</key><string>AppIcon</string>
+    <key>CFBundlePackageType</key><string>APPL</string>
+    <key>CFBundleShortVersionString</key><string>1.2.0</string>
+    <key>CFBundleVersion</key><string>3</string>
+    <key>NSHumanReadableCopyright</key>
+    <string>© 2026 译声 Mtranslator 作者。非商业使用免费，商用须事先取得作者书面授权并付费。</string>
+    <key>LSMinimumSystemVersion</key><string>14.2</string>
+    <key>LSApplicationCategoryType</key><string>public.app-category.productivity</string>
+    <key>NSHighResolutionCapable</key><true/>
+    <key>NSPrincipalClass</key><string>NSApplication</string>
+    <key>NSAudioCaptureUsageDescription</key><string>采集 Mac 播放的声音生成字幕，不捕获屏幕画面。Apple 本地模式在本机处理，仅选择 OpenAI 翻译时上传声音。</string>
+    <key>NSMicrophoneUsageDescription</key><string>使用麦克风实时翻译对话。Apple 本地模式在本机处理，仅选择 OpenAI 翻译时上传声音。</string>
+    <key>NSSpeechRecognitionUsageDescription</key><string>使用 Mac 上的语音识别模型将选定音源转写为原文字幕，供本机翻译。</string>
+</dict>
+</plist>

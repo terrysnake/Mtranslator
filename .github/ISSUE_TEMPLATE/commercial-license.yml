@@ -1,0 +1,23 @@
+name: 商业授权 / Commercial license
+description: 仅公开用途类别，授权范围与费用私下协商。 / Share only the use category.
+title: "[License] 商业授权申请 / Commercial license request"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **这是公开的 Issue。** 请保留默认标题，只选用途类别。请勿填写姓名、邮箱、客户、项目、报价、合同或其他敏感信息。作者会在此回复后续联系办法。取得作者书面授权并按约定付费后，方可商用。
+
+        **This issue is public.** Keep the default title and select only the use category. Leave out contact details, clients, project details, pricing and contracts. The author will reply with a way to continue privately. Commercial use requires prior written authorization and payment.
+  - type: dropdown
+    id: purpose
+    attributes:
+      label: 用途类别 / Intended use
+      multiple: true
+      options:
+        - 公司内部业务 / Internal company operations
+        - 付费项目或服务 / Paid work or services
+        - 产品、平台或服务集成 / Product, platform or service integration
+        - 转售或收费分发 / Resale or paid distribution
+        - 其他或待确认 / Other or unsure
+    validations:
+      required: true
