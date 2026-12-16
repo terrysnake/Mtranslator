@@ -37,7 +37,7 @@ final class Studio: ObservableObject {
     @Published private(set) var voiceAvailable = true
     @Published var playVoice = false {
         didSet {
-            (connection as? TranslationSession)?.playSpeech = playVoice
+            (connection as? OpenAISession)?.playSpeech = playVoice
             if !playVoice { stopVoice() }
         }
     }
@@ -207,7 +207,7 @@ final class Studio: ObservableObject {
                 } else {
                     let key = try await self.readKey()
                     guard self.token == id else { return }
-                    self.connection = TranslationSession(socket: LiveSocket(key: key))
+                    self.connection = OpenAISession(socket: LiveSocket(key: key))
                     format = .realtime
                 }
                 guard self.token == id else { return }
@@ -237,7 +237,7 @@ final class Studio: ObservableObject {
                     self.handle(.ready)
                     return
                 }
-                guard let session = self.connection as? TranslationSession else { return }
+                guard let session = self.connection as? OpenAISession else { return }
                 self.phase = .connecting
                 session.playSpeech = self.playVoice
                 session.onEvent = { [weak self] event in

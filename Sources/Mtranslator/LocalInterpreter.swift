@@ -7,8 +7,6 @@ protocol AudioSession: AnyObject {
     func cancel()
 }
 
-extension TranslationSession: AudioSession {}
-
 struct LocalPlan: Equatable {
     let engine: TranslationEngine
     let source: Language

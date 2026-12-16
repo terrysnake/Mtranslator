@@ -3,12 +3,9 @@ import Speech
 import Translation
 
 @available(macOS 26, *)
-typealias AppleTranslator = Translation.TranslationSession
-
-@available(macOS 26, *)
 extension LocalPlan {
     @available(macOS 26.4, *)
-    var strategy: AppleTranslator.Strategy {
+    var strategy: TranslationSession.Strategy {
         engine == .appleQuality ? .highFidelity : .lowLatency
     }
 
@@ -17,7 +14,7 @@ extension LocalPlan {
         return LanguageAvailability()
     }
 
-    func installedSession() -> AppleTranslator {
+    func installedSession() -> TranslationSession {
         if #available(macOS 26.4, *) {
             return .init(installedSource: source.translationLanguage, target: target.translationLanguage,
                          preferredStrategy: strategy)
@@ -33,7 +30,7 @@ extension LocalPlan {
 final class AppleSession: LocalSession {
     var onEvent: (LocalEvent) -> Void = { _ in }
     private var analyzer: SpeechAnalyzer?
-    private var translator: AppleTranslator?
+    private var translator: TranslationSession?
     private var interpreter: LocalInterpreter?
     private var format: AVAudioFormat?
     private var input: AsyncStream<AnalyzerInput>.Continuation?

@@ -83,7 +83,7 @@ final class RealtimeTests: XCTestCase {
     @MainActor
     func testFinishDrainsTailAndCancels() async {
         let socket = Loopback()
-        let session = TranslationSession(socket: socket)
+        let session = OpenAISession(socket: socket)
         let done = expectation(description: "close acknowledged")
         var events: [TranslationWire.Event] = []
         session.onEvent = { [weak session] event in
@@ -110,7 +110,7 @@ final class RealtimeTests: XCTestCase {
     func testBackpressureStopsSession() async {
         let socket = Loopback()
         socket.blocking = true
-        let session = TranslationSession(socket: socket)
+        let session = OpenAISession(socket: socket)
         let done = expectation(description: "slow socket cancelled")
         session.onEvent = { [weak session] event in
             if event == .ready { for _ in 0..<22 { session?.submit(Data(count: 9600)) } }

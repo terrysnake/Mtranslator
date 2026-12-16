@@ -123,9 +123,9 @@ struct ModelDownloadView: View {
         }
     }
 
-    private func configuration(_ plan: LocalPlan) -> AppleTranslator.Configuration {
-        var config = AppleTranslator.Configuration(source: plan.source.translationLanguage,
-                                                    target: plan.target.translationLanguage)
+    private func configuration(_ plan: LocalPlan) -> TranslationSession.Configuration {
+        var config = TranslationSession.Configuration(source: plan.source.translationLanguage,
+                                                      target: plan.target.translationLanguage)
         if #available(macOS 26.4, *) { config.preferredStrategy = plan.strategy }
         return config
     }

@@ -132,7 +132,7 @@ final class LiveSocket: SocketTransport {
 /// Serializes the upload stream. A slow connection is terminated instead of
 /// building an unbounded queue of old audio or replaying it after reconnecting.
 @MainActor
-final class TranslationSession {
+final class OpenAISession: AudioSession {
     typealias Event = TranslationWire.Event
     private let socket: SocketTransport
     private var reader: Task<Void, Never>?
